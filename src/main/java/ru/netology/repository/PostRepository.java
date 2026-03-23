@@ -50,10 +50,9 @@ public class PostRepository {
                             if (id == 0) {
                                 repository.put(count, post);
                                 count++;
-                            }
-                            if (repository.get(id) != null) {
+                            } else if (repository.get(id) != null) {
                                 repository.replace(id, post);
-                            } else  {
+                            } else {
                                 post.setId(id);
                                 post.setContent("Не существует Post запроса с данным идентификатором");
                             }
